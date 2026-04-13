@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EGEL PLUS - Informática | Simulador de Examen</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- MENU PRINCIPAL -->
+    <div id="main-menu" class="screen active">
+      <div class="hero">
+        <div class="logo">EGEL<span>PLUS</span></div>
+        <h1>Simulador de Examen</h1>
+        <p class="subtitle">Licenciatura en Informática</p>
+        <div class="countdown" id="countdown"></div>
+      </div>
+      <div class="menu-cards">
+        <div class="menu-card card-exam" onclick="showExamMenu()">
+          <div class="card-icon">&#9997;</div>
+          <h2>Practicar Exámenes</h2>
+          <p>Todos los simuladores y bancos de preguntas disponibles para prepararte</p>
+        </div>
+        <div class="menu-card card-content" onclick="showResources()">
+          <div class="card-icon">&#128218;</div>
+          <h2>Contenido Sugerido</h2>
+          <p>Enlaces a recursos, guías y materiales de estudio recomendados</p>
+        </div>
+        <div class="menu-card card-concepts" onclick="showConcepts()">
+          <div class="card-icon">&#128161;</div>
+          <h2>Conceptos Básicos</h2>
+          <p>Lo indispensable que debes saber para cada área del examen</p>
+        </div>
+        <div class="menu-card card-feedback" onclick="showFeedback()">
+          <div class="card-icon">&#128203;</div>
+          <h2>Retroalimentación <span id="feedback-badge" class="badge hidden">0</span></h2>
+          <p>Revisa las preguntas que fallaste y refuerza tus conocimientos</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUBMENU PRACTICAR EXAMENES -->
+    <div id="exam-menu" class="screen">
+      <div class="container">
+        <button class="btn-back" onclick="goHome()">&larr; Volver al Menú</button>
+        <h1>Practicar Exámenes</h1>
+        <p class="setup-desc">Selecciona el tipo de examen que deseas practicar</p>
+        <div class="menu-cards">
+          <div class="menu-card card-exam" onclick="startCenevalSetup()">
+            <div class="card-icon">&#127891;</div>
+            <h2>EXAMEN EGEL</h2>
+            <p>36 reactivos oficiales de la Guía Interactiva CENEVAL con retroalimentación detallada</p>
+          </div>
+          <div class="menu-card card-reales" onclick="startPracticaSetup()">
+            <div class="card-icon">&#128203;</div>
+            <h2>PRÁCTICA CENEVAL</h2>
+            <p>200 reactivos estilo CENEVAL con cálculos, tablas y escenarios complejos - 3 opciones</p>
+          </div>
+          <div class="menu-card card-exam" onclick="startExamSetup()">
+            <div class="card-icon">&#9997;</div>
+            <h2>Empezar Examen</h2>
+            <p>Pon a prueba tus conocimientos con preguntas de las 4 áreas principales - 400 reactivos</p>
+          </div>
+          <div class="menu-card card-modules" onclick="showModules()">
+            <div class="card-icon">&#128218;</div>
+            <h2>Simulador por Módulo</h2>
+            <p>Practica por tema específico: Redes, SQL, Seguridad, Scrum, y más - 400 reactivos</p>
+          </div>
+          <div class="menu-card card-reales" onclick="startRealesSetup()">
+            <div class="card-icon">&#127919;</div>
+            <h2>Simulador Real</h2>
+            <p>Preguntas extraídas de exámenes reales EGEL - 84 reactivos de práctica</p>
+          </div>
+          <div class="menu-card card-reales" onclick="startInternetSetup()">
+            <div class="card-icon">&#127760;</div>
+            <h2>Exámenes de Internet</h2>
+            <p>200 preguntas recopiladas de internet cubriendo las 4 áreas del EGEL Plus INFO</p>
+          </div>
+          <div class="menu-card card-transversal" onclick="startTransversalSetup()">
+            <div class="card-icon">&#128220;</div>
+            <h2>Examen (Sección Transversal)</h2>
+            <p>Comprensión Lectora y Redacción Indirecta - 200 reactivos de práctica</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETUP EXAMEN -->
+    <div id="exam-setup" class="screen">
+      <div class="container">
+        <button class="btn-back" onclick="showExamMenu()">&larr; Volver a Exámenes</button>
+        <h1>Configurar Examen</h1>
+        <p class="setup-desc">Selecciona las áreas y la cantidad de preguntas por área</p>
+        <div class="setup-areas">
+          <label class="area-check">
+            <input type="checkbox" value="area1" checked>
+            <span class="checkmark"></span>
+            <span class="area-label">Área 1: Necesidades Informáticas de una Organización</span>
+          </label>
+          <label class="area-check">
+            <input type="checkbox" value="area2" checked>
+            <span class="checkmark"></span>
+            <span class="area-label">Área 2: Gestión de Proyectos Informáticos</span>
+          </label>
+          <label class="area-check">
+            <input type="checkbox" value="area3" checked>
+            <span class="checkmark"></span>
+            <span class="area-label">Área 3: Implementación de Sistemas de Información</span>
+          </label>
+          <label class="area-check">
+            <input type="checkbox" value="area4" checked>
+            <span class="checkmark"></span>
+            <span class="area-label">Área 4: Función Informática</span>
+          </label>
+        </div>
+        <div class="questions-per-area">
+          <label>Preguntas por área:</label>
+          <div class="qty-selector">
+            <button onclick="changeQty(-5)">-5</button>
+            <span id="qty-display">10</span>
+            <button onclick="changeQty(5)">+5</button>
+          </div>
+        </div>
+        <button class="btn-start" onclick="startExam()">Iniciar Examen</button>
+      </div>
+    </div>
+
+    <!-- SELECCIÓN DE MÓDULOS -->
+    <div id="modules-screen" class="screen">
+      <div class="container">
+        <button class="btn-back" onclick="showExamMenu()">&larr; Volver a Exámenes</button>
+        <h1>Simulador por Módulo</h1>
+        <p class="setup-desc">Selecciona uno o más módulos temáticos para practicar.</p>
+        <div id="modules-list" class="modules-grid"></div>
+        <div class="questions-per-area" style="margin-top: 20px;">
+          <label>Preguntas por módulo:</label>
+          <div class="qty-selector">
+            <button onclick="changeModuleQty(-5)">-5</button>
+            <span id="module-qty-display">15</span>
+            <button onclick="changeModuleQty(5)">+5</button>
+          </div>
+        </div>
+        <button id="modules-start-btn" class="btn-start" onclick="startModuleExam()" disabled>Selecciona al menos un módulo</button>
+      </div>
+    </div>
+
+    <!-- SETUP SIMULADOR REAL -->
+    <div id="reales-setup" class="screen">
+      <div class="container">
+        <button class="btn-back" onclick="showExamMenu()">&larr; Volver a Exámenes</button>
+        <h1>Simulador Real EGEL</h1>
+        <p class="setup-desc">Preguntas extraídas de exámenes reales. Selecciona cuántas preguntas quieres practicar.</p>
+        <div class="setup-areas">
+          <label class="area-check">
+            <input type="checkbox" value="ingenieria_software" checked>
+            <span class="checkmark"></span>
+            <span class="area-label">Ingeniería de Software y Calidad</span>
+          </label>
+        </div>
+        <div class="questions-per-area">
+          <label>Preguntas por intento:</label>
+          <div class="qty-selector">
+            <button onclick="changeRealesQty(-5)">-5</button>
+            <span id="reales-qty-display">15</span>
+            <button onclick="changeRealesQty(5)">+5</button>
+          </div>
+        </div>
+        <button class="btn-start" onclick="startRealesExam()">Iniciar Simulador Real</button>
+      </div>
+    </div>
+
+    <!-- SETUP PRACTICA CENEVAL -->
+    <div id="practica-setup" class="screen">
+      <div class="container">
+        <button class="btn-back" onclick="showExamMenu()">&larr; Volver a Exámenes</button>
+        <h1>PRÁCTICA CENEVAL - EGEL Plus INFO</h1>
+        <p class="setup-desc">200 reactivos con estructura tipo CENEVAL (3 opciones), incluye cálculos de ROI, PERT, valor ganado, disponibilidad y más.</p>
+        <div class="setup-areas">
+          <label class="area-check">
+            <input type="checkbox" value="practica_area1" checked>
+            <span class="checkmark"></span>
+            <span class="area-label">Área 1: Necesidades Informáticas de una Organización</span>
+          </label>
+          <label class="area-check">
+            <input type="checkbox" value="practica_area2" checked>
+            <span class="checkmark"></span>
+            <span class="area-label">Área 2: Gestión de Proyectos Informáticos</span>
+          </label>
+          <label class="area-check">
+            <input type="checkbox" value="practica_area3" checked>
+            <span class="checkmark"></span>
+            <span class="area-label">Área 3: Implementación de Sistemas de Información</span>
+          </label>
+          <label class="area-check">
+            <input type="checkbox" value="practica_area4" checked>
+            <span class="checkmark"></span>
+            <span class="area-label">Área 4: Función Informática</span>
+          </label>
+        </div>
+        <div class="questions-per-area">
+          <label>Preguntas por área:</label>
+          <div class="qty-selector">
+            <button onclick="changePracticaQty(-5)">-5</button>
+            <span id="practica-qty-display">15</span>
+            <button onclick="changePracticaQty(5)">+5</button>
+          </div>
+        </div>
+        <button class="btn-start" onclick="startPracticaExam()">Iniciar Práctica CENEVAL</button>
+      </div>
+    </div>
+
+    <!-- SETUP EXAMEN EGEL CENEVAL -->
+    <div id="ceneval-setup" class="screen">
+      <div class="container">
+        <button class="btn-back" onclick="showExamMenu()">&larr; Volver a Exámenes</button>
+        <h1>EXAMEN EGEL - Práctica Oficial CENEVAL</h1>
+        <p class="setup-desc">Reactivos extraídos directamente de la Guía Interactiva oficial de CENEVAL para el EGEL Plus INFO. Incluyen retroalimentación detallada que el sitio original no proporciona.</p>
+        <div class="setup-areas">
+          <label class="area-check">
+            <input type="checkbox" value="ceneval_oficial" checked>
+            <span class="checkmark"></span>
+            <span class="area-label">Práctica Oficial CENEVAL (36 reactivos)</span>
+          </label>
+        </div>
+        <button class="btn-start" onclick="startCenevalExam()">Iniciar Examen EGEL</button>
+      </div>
+    </div>
+
+    <!-- SETUP EXAMENES DE INTERNET -->
+    <div id="internet-setup" class="screen">
+      <div class="container">
+        <button class="btn-back" onclick="showExamMenu()">&larr; Volver a Exámenes</button>
+        <h1>Exámenes de Internet - EGEL Plus INFO</h1>
+        <p class="setup-desc">200 preguntas recopiladas de internet que cubren las 4 áreas del EGEL Plus INFO. Selecciona las áreas y cantidad de preguntas.</p>
+        <div class="setup-areas">
+          <label class="area-check">
+            <input type="checkbox" value="area1_internet" checked>
+            <span class="checkmark"></span>
+            <span class="area-label">Área 1: Necesidades Informáticas de una Organización</span>
+          </label>
+          <label class="area-check">
+            <input type="checkbox" value="area2_internet" checked>
+            <span class="checkmark"></span>
+            <span class="area-label">Área 2: Gestión de Proyectos Informáticos</span>
+          </label>
+          <label class="area-check">
+            <input type="checkbox" value="area3_internet" checked>
+            <span class="checkmark"></span>
+            <span class="area-label">Área 3: Implementación de Sistemas de Información</span>
+          </label>
+          <label class="area-check">
+            <input type="checkbox" value="area4_internet" checked>
+            <span class="checkmark"></span>
+            <span class="area-label">Área 4: Función Informática</span>
+          </label>
+        </div>
+        <div class="questions-per-area">
+          <label>Preguntas por área:</label>
+          <div class="qty-selector">
+            <button onclick="changeInternetQty(-5)">-5</button>
+            <span id="internet-qty-display">15</span>
+            <button onclick="changeInternetQty(5)">+5</button>
+          </div>
+        </div>
+        <button class="btn-start" onclick="startInternetExam()">Iniciar Examen de Internet</button>
+      </div>
+    </div>
+
+    <!-- SETUP EXAMEN TRANSVERSAL -->
+    <div id="transversal-setup" class="screen">
+      <div class="container">
+        <button class="btn-back" onclick="showExamMenu()">&larr; Volver a Exámenes</button>
+        <h1>Examen - Sección Transversal</h1>
+        <p class="setup-desc">Selecciona las áreas y la cantidad de preguntas por área</p>
+        <div class="setup-areas">
+          <label class="area-check">
+            <input type="checkbox" value="comprension" checked>
+            <span class="checkmark"></span>
+            <span class="area-label">Comprensión Lectora</span>
+          </label>
+          <label class="area-check">
+            <input type="checkbox" value="redaccion" checked>
+            <span class="checkmark"></span>
+            <span class="area-label">Redacción Indirecta</span>
+          </label>
+        </div>
+        <div class="questions-per-area">
+          <label>Preguntas por área:</label>
+          <div class="qty-selector">
+            <button onclick="changeTransversalQty(-5)">-5</button>
+            <span id="transversal-qty-display">10</span>
+            <button onclick="changeTransversalQty(5)">+5</button>
+          </div>
+        </div>
+        <button class="btn-start" onclick="startTransversalExam()">Iniciar Examen Transversal</button>
+      </div>
+    </div>
+
+    <!-- EXAMEN -->
+    <div id="exam-screen" class="screen">
+      <div class="exam-header">
+        <div class="exam-progress">
+          <span id="current-area-name"></span>
+          <span id="question-counter"></span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+      <div class="exam-container">
+        <div id="question-card" class="question-card">
+          <h2 id="question-text"></h2>
+          <div id="options-container" class="options-container"></div>
+          <div id="feedback" class="feedback hidden"></div>
+          <button id="next-btn" class="btn-next hidden" onclick="nextQuestion()">Siguiente &rarr;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULTADOS -->
+    <div id="results-screen" class="screen">
+      <div class="container results-container">
+        <h1>Resultados del Examen</h1>
+        <div class="score-circle" id="score-circle">
+          <span id="score-percent">0%</span>
+        </div>
+        <p id="score-message" class="score-message"></p>
+        <div id="area-results" class="area-results"></div>
+        <div id="improvement-tips" class="improvement-tips"></div>
+        <div class="results-actions">
+          <button class="btn-start btn-retry" onclick="retryExam()">Reintentar Examen</button>
+          <button class="btn-start btn-feedback-modal" onclick="openFeedbackModal()">Retroalimentación</button>
+          <button class="btn-start" onclick="goHome()">Volver al Menú</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Modal de retroalimentación (fuera del container para evitar overflow) -->
+    <div id="feedback-modal" class="modal-overlay hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Retroalimentación</h2>
+          <button class="modal-close" onclick="closeFeedbackModal()">&times;</button>
+        </div>
+        <div id="feedback-modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- CONTENIDO SUGERIDO -->
+    <div id="resources-screen" class="screen">
+      <div class="container">
+        <button class="btn-back" onclick="goHome()">&larr; Volver al Menú</button>
+        <h1>Contenido Sugerido</h1>
+        <p class="setup-desc">Recursos recomendados para preparar tu examen EGEL PLUS</p>
+        <div id="resources-list"></div>
+      </div>
+    </div>
+
+    <!-- RETROALIMENTACIÓN -->
+    <div id="feedback-screen" class="screen">
+      <div class="container">
+        <button class="btn-back" onclick="goHome()">&larr; Volver al Menú</button>
+        <h1>Retroalimentación</h1>
+        <p class="setup-desc">Preguntas que respondiste incorrectamente. Estúdialas y marca "Entendido" cuando las domines.</p>
+        <div id="feedback-empty" class="feedback-empty hidden">
+          <div style="font-size:3rem;margin-bottom:16px">&#9989;</div>
+          <h2>¡Sin pendientes!</h2>
+          <p>No tienes preguntas por repasar. Sigue practicando con los simuladores.</p>
+        </div>
+        <div id="feedback-list"></div>
+      </div>
+    </div>
+
+    <!-- CONCEPTOS BASICOS -->
+    <div id="concepts-screen" class="screen">
+      <div class="container">
+        <button class="btn-back" onclick="goHome()">&larr; Volver al Menú</button>
+        <h1>Conceptos Básicos</h1>
+        <p class="setup-desc">Lo indispensable que debes dominar para cada área</p>
+        <div class="concepts-tabs" id="concepts-tabs"></div>
+        <div id="concepts-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
